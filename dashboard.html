@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistem Informasi Sekolah</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>🏫 sekolah ceria</h1>
+        <div class="navbar-right">
+            <span id="userDisplay"></span>
+            <button id="logoutBtn" class="btn btn-primary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <h3>Menu Utama</h3>
+            <button class="sidebar-btn active" data-section="dashboard">📊 Dashboard</button>
+            <button class="sidebar-btn" data-section="guru">👨‍🏫 Data Guru</button>
+            <button class="sidebar-btn" data-section="siswa">👨‍🎓 Data Siswa</button>
+            <button class="sidebar-btn" data-section="nilai">📈 Data Nilai</button>
+            <button class="sidebar-btn" data-section="absensi">📋 Absensi</button>
+        </div>
+
+        <div class="main-content">
+            <div id="alert" class="alert"></div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section active">
+                <h2>Dasbor</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="guruCount">0</h3>
+                        <p>Data Guru</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="siswaCount">0</h3>
+                        <p>Data Siswa</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="nilaiCount">0</h3>
+                        <p>Data Nilai</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="absensiCount">0</h3>
+                        <p>Absensi</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem;">Informasi Pengguna</h3>
+                <div class="table-container">
+                    <table>
+                        <tr>
+                            <th>Tipe Pengguna</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                        </tr>
+                        <tr>
+                            <td>👤</td>
+                            <td id="currentUsername"></td>
+                            <td id="currentRole"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Guru Section -->
+            <div id="guru" class="content-section">
+                <h2>Data Guru</h2>
+                <button id="addGuruBtn" class="btn btn-success">+ Tambah Guru</button>
+                <div class="table-container" style="margin-top: 1rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>NIP</th>
+                                <th>Mata Pelajaran</th>
+                                <th>Email</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guruTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Siswa Section -->
+            <div id="siswa" class="content-section">
+                <h2>Data Siswa</h2>
+                <button id="addSiswaBtn" class="btn btn-success">+ Tambah Siswa</button>
+                <div class="table-container" style="margin-top: 1rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>NIS</th>
+                                <th>Kelas</th>
+                                <th>Email</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="siswaTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Nilai Section -->
+            <div id="nilai" class="content-section">
+                <h2>Data Nilai</h2>
+                <button id="addNilaiBtn" class="btn btn-success">+ Tambah Nilai</button>
+                <div class="table-container" style="margin-top: 1rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Siswa</th>
+                                <th>Mata Pelajaran</th>
+                                <th>UTS</th>
+                                <th>UAS</th>
+                                <th>Tugas</th>
+                                <th>Rata-rata</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nilaiTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Absensi Section -->
+            <div id="absensi" class="content-section">
+                <h2>Absensi Siswa</h2>
+                <button id="addAbsensiBtn" class="btn btn-success">+ Tambah Absensi</button>
+                <div class="table-container" style="margin-top: 1rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Siswa</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="absensiTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Guru -->
+    <div id="guruModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="guruModalTitle">Tambah Guru</h2>
+                <button class="close-btn" onclick="closeModal('guruModal')">&times;</button>
+            </div>
+            <div class="form-container">
+                <input type="hidden" id="guruId">
+                <input type="text" id="guruNama" placeholder="Nama Guru">
+                <input type="text" id="guruNip" placeholder="NIP">
+                <input type="text" id="guruMatapelajaran" placeholder="Mata Pelajaran">
+                <input type="email" id="guruEmail" placeholder="Email">
+                <div class="form-buttons">
+                    <button type="button" class="btn" onclick="closeModal('guruModal')">Batal</button>
+                    <button type="button" class="btn btn-primary" id="saveGuruBtn">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Siswa -->
+    <div id="siswaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="siswaModalTitle">Tambah Siswa</h2>
+                <button class="close-btn" onclick="closeModal('siswaModal')">&times;</button>
+            </div>
+            <div class="form-container">
+                <input type="hidden" id="siswaId">
+                <input type="text" id="siswaNama" placeholder="Nama Siswa">
+                <input type="text" id="siswaNis" placeholder="NIS">
+                <input type="text" id="siswaKelas" placeholder="Kelas">
+                <input type="email" id="siswaEmail" placeholder="Email">
+                <div class="form-buttons">
+                    <button type="button" class="btn" onclick="closeModal('siswaModal')">Batal</button>
+                    <button type="button" class="btn btn-primary" id="saveSiswaBtn">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nilai -->
+    <div id="nilaiModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="nilaiModalTitle">Tambah Nilai</h2>
+                <button class="close-btn" onclick="closeModal('nilaiModal')">&times;</button>
+            </div>
+            <div class="form-container">
+                <input type="hidden" id="nilaiId">
+                <select id="nilaiSiswaId" placeholder="Pilih Siswa">
+                    <option value="">-- Pilih Siswa --</option>
+                </select>
+                <input type="text" id="nilaiMatapelajaran" placeholder="Mata Pelajaran">
+                <input type="number" id="nilaiUts" placeholder="Nilai UTS" min="0" max="100">
+                <input type="number" id="nilaiUas" placeholder="Nilai UAS" min="0" max="100">
+                <input type="number" id="nilaiTugas" placeholder="Nilai Tugas" min="0" max="100">
+                <div class="form-buttons">
+                    <button type="button" class="btn" onclick="closeModal('nilaiModal')">Batal</button>
+                    <button type="button" class="btn btn-primary" id="saveNilaiBtn">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Absensi -->
+    <div id="absensiModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="absensiModalTitle">Tambah Absensi</h2>
+                <button class="close-btn" onclick="closeModal('absensiModal')">&times;</button>
+            </div>
+            <div class="form-container">
+                <input type="hidden" id="absensiId">
+                <select id="absensiSiswaId" placeholder="Pilih Siswa">
+                    <option value="">-- Pilih Siswa --</option>
+                </select>
+                <input type="date" id="absensiTanggal">
+                <select id="absensiStatus">
+                    <option value="">-- Pilih Status --</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Alpa">Alpa</option>
+                </select>
+                <div class="form-buttons">
+                    <button type="button" class="btn" onclick="closeModal('absensiModal')">Batal</button>
+                    <button type="button" class="btn btn-primary" id="saveAbsensiBtn">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
